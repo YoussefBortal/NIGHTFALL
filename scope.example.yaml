@@ -1,0 +1,45 @@
+# NIGHTFALL authorization scope - EXAMPLE ONLY
+#
+# Copy this file, replace every value with your real engagement details, and
+# keep the signed authorization on file. NIGHTFALL refuses to run without a
+# scope file that explicitly says "authorized: true".
+#
+# Allowed fields:
+#   authorized    (required) must be exactly true
+#   engagement    (required) engagement / project identifier
+#   authorized_by (required) person or role who approved the testing
+#   targets       (required) non-empty list of hostnames, IPs, CIDRs or
+#                            wildcards in the form "*.example.com"
+#   organization  (optional) client or asset owner
+#   expires       (optional) ISO-8601 date/datetime; expired scopes are rejected
+#   exclude       (optional) list of rules that override includes
+#   ports         (optional) authorized port list/ranges, e.g. "80,443,8000-8100"
+#   notes         (optional) free-form notes (rules of engagement, contacts)
+#
+# Unknown fields are rejected to prevent typos from silently widening scope.
+
+authorized: true
+organization: "Example Corp"
+engagement: "ENG-2026-001"
+authorized_by: "Jane Doe, Chief Information Security Officer"
+expires: "2026-12-31T23:59:59Z"
+
+# Exact hostnames, IPs, CIDRs and wildcard subdomains are supported.
+# Quotes are required around wildcard entries in YAML.
+targets:
+  - "app.example.com"
+  - "*.example.com"
+  - "203.0.113.10"
+
+# Exclusions always win over inclusions.
+exclude:
+  - "blog.example.com"
+  - "legacy.example.com"
+
+# Nmap and every HTTP request (including redirects) are restricted to these
+# TCP ports. Remove this line only if the engagement authorizes all ports.
+ports: "80,443,8000-8100"
+
+notes: >
+  Testing window 01:00-05:00 UTC. Rate limits as agreed in the statement of
+  work. No denial-of-service, brute-force or destructive testing.

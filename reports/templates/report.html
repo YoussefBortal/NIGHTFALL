@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="generator" content="NIGHTFALL {{VERSION}}">
+  <title>{{TITLE}}</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #61708a;
+      --line: #dde3ee;
+      --brand: #0b7285;
+      --brand-dark: #071a2b;
+      --critical: #9f1239;
+      --high: #dc2626;
+      --medium: #d97706;
+      --low: #15803d;
+      --info: #0369a1;
+      --ok: #15803d;
+      --warn: #b45309;
+      --error: #b91c1c;
+      --code-bg: #0f172a;
+      --code-ink: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    code, pre { font-family: "JetBrains Mono", "Fira Code", Consolas, "Liberation Mono", monospace; }
+    code { font-size: 0.88em; background: #eef2f8; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; word-break: break-word; }
+    pre { margin: 0; white-space: pre-wrap; word-break: break-word; }
+    h1, h2, h3, h4 { line-height: 1.25; margin: 0; }
+    h2 { font-size: 1.35rem; margin-bottom: 16px; letter-spacing: -0.01em; }
+    h3 { font-size: 1.15rem; }
+    h4 { font-size: 1rem; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .hero {
+      background:
+        radial-gradient(circle at 82% 18%, rgba(34, 211, 238, 0.24), transparent 38%),
+        radial-gradient(circle at 8% 90%, rgba(168, 85, 247, 0.22), transparent 36%),
+        linear-gradient(135deg, #061421 0%, #0a2238 55%, #10324d 100%);
+      color: #f8fafc;
+      padding: 38px 0 34px;
+      border-bottom: 4px solid #22d3ee;
+    }
+    .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+    .brand { font-weight: 800; letter-spacing: 0.24em; font-size: 1.05rem; color: #67e8f9; }
+    .brand-version { font-size: 0.78rem; color: #a5b4c8; border: 1px solid rgba(255,255,255,0.22); border-radius: 99px; padding: 2px 9px; }
+    .kicker { margin: 0 0 6px; color: #a5f3fc; text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.74rem; font-weight: 700; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); letter-spacing: -0.03em; word-break: break-word; }
+    .base-url { margin: 8px 0 24px; color: #cbd5e1; font-family: "JetBrains Mono", Consolas, monospace; font-size: 0.9rem; word-break: break-all; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .meta-item { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 9px; padding: 10px 12px; }
+    .meta-item span { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: #94a3b8; margin-bottom: 2px; }
+    .meta-item strong { font-size: 0.88rem; font-weight: 600; color: #f1f5f9; word-break: break-word; }
+    main { padding: 28px 0 40px; }
+    .panel, .module, .summary-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    .scope-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px 22px; }
+    .scope-item > span { display: block; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+    .scope-item > div { font-size: 0.92rem; word-break: break-word; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .card { border-radius: 10px; padding: 16px 14px; border: 1px solid var(--line); background: #f8fafc; }
+    .card-count { font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+    .card-label { margin-top: 6px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; color: var(--muted); }
+    .card.sev-critical { border-top: 4px solid var(--critical); } .card.sev-critical .card-count { color: var(--critical); }
+    .card.sev-high { border-top: 4px solid var(--high); } .card.sev-high .card-count { color: var(--high); }
+    .card.sev-medium { border-top: 4px solid var(--medium); } .card.sev-medium .card-count { color: var(--medium); }
+    .card.sev-low { border-top: 4px solid var(--low); } .card.sev-low .card-count { color: var(--low); }
+    .card.sev-info { border-top: 4px solid var(--info); } .card.sev-info .card-count { color: var(--info); }
+    .bar-row { display: grid; grid-template-columns: 78px 1fr 42px; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .bar-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); }
+    .bar-track { height: 9px; background: #e8edf5; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; min-width: 4px; }
+    .bar-fill.sev-critical { background: var(--critical); } .bar-fill.sev-high { background: var(--high); }
+    .bar-fill.sev-medium { background: var(--medium); } .bar-fill.sev-low { background: var(--low); }
+    .bar-fill.sev-info { background: var(--info); }
+    .bar-count { text-align: right; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th { text-align: left; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); border-bottom: 2px solid var(--line); padding: 8px 10px; white-space: nowrap; }
+    td { border-bottom: 1px solid var(--line); padding: 10px; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .modules-table td:first-child { white-space: nowrap; }
+    .modules-table td:nth-child(3), .modules-table td:nth-child(4) { white-space: nowrap; }
+    .badge { display: inline-block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 99px; color: #fff; white-space: nowrap; }
+    .badge.sev-critical { background: var(--critical); } .badge.sev-high { background: var(--high); }
+    .badge.sev-medium { background: var(--medium); } .badge.sev-low { background: var(--low); }
+    .badge.sev-info { background: var(--info); }
+    .badge.status-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .badge.status-skipped { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .badge.status-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .muted { color: var(--muted); }
+    .module { padding: 0; overflow: hidden; }
+    .module-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 18px 22px; border-bottom: 1px solid var(--line); background: #f8fafc; flex-wrap: wrap; }
+    .module-index { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #0f172a; color: #67e8f9; font-size: 0.76rem; font-weight: 800; margin-right: 8px; letter-spacing: 0.02em; }
+    .module-meta { display: flex; align-items: center; gap: 10px; }
+    .module-time { font-size: 0.78rem; color: var(--muted); font-family: "JetBrains Mono", Consolas, monospace; }
+    .module-summary { margin: 0; padding: 14px 22px; color: #334155; background: #fbfcfe; border-bottom: 1px solid var(--line); word-break: break-word; }
+    .finding { margin: 18px 22px; border: 1px solid var(--line); border-left-width: 5px; border-radius: 9px; padding: 16px 18px; background: #fff; }
+    .finding-critical { border-left-color: var(--critical); } .finding-high { border-left-color: var(--high); }
+    .finding-medium { border-left-color: var(--medium); } .finding-low { border-left-color: var(--low); }
+    .finding-info { border-left-color: var(--info); }
+    .finding-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+    .finding-head h4 { font-size: 0.98rem; word-break: break-word; }
+    .finding-target { font-size: 0.84rem; color: var(--muted); margin-bottom: 8px; word-break: break-word; }
+    .finding-target span { font-weight: 700; text-transform: uppercase; font-size: 0.64rem; letter-spacing: 0.08em; margin-right: 4px; }
+    .finding-desc { margin: 0 0 10px; color: #334155; white-space: pre-wrap; word-break: break-word; }
+    .evidence-block, .recommendation { border-radius: 8px; margin-top: 10px; }
+    .evidence-block .label, .recommendation .label { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 5px; }
+    .evidence-block { border: 1px solid #cbd5e1; overflow: hidden; }
+    .evidence-block .label { background: #e2e8f0; color: #334155; padding: 6px 10px; margin: 0; }
+    .evidence-block pre { background: var(--code-bg); color: var(--code-ink); padding: 11px 12px; font-size: 0.8rem; line-height: 1.5; overflow-x: auto; }
+    .recommendation { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 9px 12px; }
+    .recommendation .label { color: #047857; }
+    .recommendation p { margin: 0; color: #065f46; font-size: 0.88rem; white-space: pre-wrap; word-break: break-word; }
+    .callout { margin: 16px 22px; border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; word-break: break-word; }
+    .callout.warn { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
+    .callout.error { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+    .empty { margin: 18px 22px; color: var(--muted); font-style: italic; }
+    details { border: 1px solid var(--line); border-radius: 8px; background: #f8fafc; }
+    details summary { cursor: pointer; padding: 9px 12px; font-size: 0.82rem; font-weight: 700; color: #334155; }
+    details pre { padding: 12px; background: var(--code-bg); color: var(--code-ink); border-radius: 0 0 7px 7px; font-size: 0.78rem; line-height: 1.5; max-height: 520px; overflow: auto; }
+    details.tech { margin: 16px 22px 20px; }
+    details.nested { margin-top: 10px; background: #fff; }
+    details.nested pre { max-height: 300px; }
+    .artifact { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; flex-wrap: wrap; }
+    .artifact span { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); min-width: 38px; }
+    footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
+    footer strong { color: #334155; }
+    footer p { margin: 7px 0; }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 24px, 1120px); }
+      .panel, .summary-panel { padding: 18px; }
+      .finding { margin: 14px; padding: 13px; }
+      .module-head, .module-summary, .empty, .callout { padding-left: 14px; padding-right: 14px; }
+      .finding-head { flex-direction: column; gap: 6px; }
+    }
+    @media print {
+      body { background: #fff; font-size: 11.5px; }
+      .hero { padding: 20px 0; }
+      .panel, .module, .summary-panel { box-shadow: none; break-inside: avoid; }
+      details { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="brand-row">
+        <span class="brand">NIGHTFALL</span>
+        <span class="brand-version">v{{VERSION}}</span>
+      </div>
+      <p class="kicker">Security Assessment Report</p>
+      <h1>{{TARGET}}</h1>
+      <p class="base-url">{{BASE_URL}}</p>
+      <div class="meta-grid">
+        <div class="meta-item"><span>Session</span><strong>{{SESSION_ID}}</strong></div>
+        <div class="meta-item"><span>Generated (UTC)</span><strong>{{GENERATED_AT}}</strong></div>
+        <div class="meta-item"><span>Duration</span><strong>{{DURATION}}</strong></div>
+        <div class="meta-item"><span>Intensity</span><strong>{{INTENSITY}}</strong></div>
+        <div class="meta-item"><span>Total findings</span><strong>{{TOTAL_FINDINGS}}</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Authorization Scope</h2>
+      {{SCOPE_DETAILS}}
+    </section>
+
+    <section class="summary-panel">
+      <h2>Executive Summary</h2>
+      <div class="cards">
+        {{SUMMARY_CARDS}}
+      </div>
+      <div class="severity-bars">
+        {{SEVERITY_BARS}}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Module Overview</h2>
+      {{MODULE_OVERVIEW}}
+    </section>
+
+    {{ARTIFACTS_SECTION}}
+
+    <section>
+      <h2>Findings &amp; Module Details</h2>
+      {{MODULE_SECTIONS}}
+    </section>
+
+    <footer>
+      <p><strong>{{TOOL_NAME}} {{VERSION}}</strong> &middot; Advanced Web Reconnaissance &amp; Security Assessment Framework</p>
+      <p><strong>Methodology:</strong> NIGHTFALL performs scoped reconnaissance and template-based checks only. It does not automatically exploit vulnerabilities or bypass authentication. Scanner output can contain false positives and false negatives; validate every finding manually before acting on it.</p>
+      <p><strong>Confidentiality:</strong> This report may contain sensitive information about the assessed environment. Share it only with authorized recipients.</p>
+    </footer>
+  </main>
+</body>
+</html>

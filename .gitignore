@@ -1,0 +1,135 @@
+# ---------------------------------------------------------------------------
+# NIGHTFALL .gitignore
+# Source code, tests, bundled wordlists and report templates belong in Git;
+# local runtime state, generated output and secrets do not.
+# ---------------------------------------------------------------------------
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+.hypothesis/
+.tox/
+.nox/
+.ipynb_checkpoints/
+.cache/
+
+# Packaging / build artifacts
+*.egg-info/
+.eggs/
+build/
+dist/
+wheels/
+*.egg
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env/
+.virtualenv/
+virtualenv/
+
+# Test and coverage artifacts
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+htmlcov/
+
+# Logs and temporary files
+*.log
+*.log.*
+logs/
+log/
+*.tmp
+*.bak
+*.orig
+*.rej
+*~
+
+# Scan results and generated reports.
+# NOTE: reports/ is source code (generator + HTML template) and must stay tracked.
+results/*
+!results/.gitkeep
+scan_results/
+scan-output/
+generated_reports/
+/report.json
+/report.txt
+/report.html
+report_*.json
+report_*.txt
+report_*.html
+*.report.json
+*.report.txt
+*.report.html
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+*.secrets
+*.token
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+id_ecdsa
+id_ecdsa.*
+.ssh/
+.aws/
+.azure/
+.gcloud/
+.netrc
+.npmrc
+.pypirc
+credentials*.json
+secrets*.json
+
+# Private authorization scope files (may contain client/engagement data).
+# Only the documented example template is tracked.
+scope.yaml
+scope.yml
+scope.json
+scope*.yaml
+scope*.yml
+scope*.json
+*.scope.yaml
+*.scope.yml
+*.scope.json
+!scope.example.yaml
+!scope.example.yml
+!scope.example.json
+scopes/
+engagements/
+authorization*.yaml
+authorization*.yml
+authorization*.json
+
+# Editors and operating-system files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,3 @@
+include LICENSE README.md requirements.txt scope.example.yaml
+recursive-include reports/templates *.html
+recursive-include wordlists *.txt
